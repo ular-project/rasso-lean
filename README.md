@@ -8,13 +8,13 @@ of each statement.
 **[read it in this repository](blueprint/README.md)**, where each Lean name links to its
 definition.
 
-*Relational Algebras for Subset Selection and Optimisation: Formalised in Lean*, by David R. Pratten and Luke Mathieson. Draft v0.1.4, 23 November 2026.
+*Relational Algebras for Subset Selection and Optimisation: Formalised in Lean*, by David R. Pratten and Luke Mathieson. Draft v0.1.5, 11 December 2026.
 
 ## Abstract
 
 Rasso is a relational language for data transformation and combinatorial search: a database states what is, and a search problem what could be, and which possibility is best. Earlier algebras state search problems by guessing a relation or a function. Rasso instead makes the space of candidate solutions, the function space Decision^Data, an operand, and lifts Codd's operators to act on it: selection keeps candidates, and join combines two search spaces into one. They stay within it, so search problems compose as queries do, one level up, and an order on the candidates states an objective. Rasso's values are finite relations, unrestricted relations, solution sets (sets of candidate relations) and multi-solution sets (sets of candidate databases).
 
-This report introduces the language bottom up and renders each construct in RassoLean, a library in core Lean 4 without Mathlib, which is also an evaluator. It is checked against a reference implementation in Racket, with which it shares no code. Lean proofs show three results. The candidates of Decision^Data are exactly the graphs of the functions from the data to the decision. A named subalgebra, selection on Boolean function spaces, states exactly the properties that existential second-order logic defines, on structures whose universe is unmixed; by Fagin's theorem, which is cited, these are the NP properties. And Φ, which translates a solution set too large to list into one constraint to be searched, keeps its meaning: RassoLean's Φ, which takes decisions over finite domains, is proved faithful wherever it gives a result. An appendix lists the algebraic laws of the four algebras, each with its status: Lean proves 128 of them, and for 8 a counterexample, checked in Lean, shows that the law fails. This report is a draft; new versions will follow as the research progresses, and we invite comments.
+This report introduces the language bottom up and renders each construct in RassoLean, a library in core Lean 4 without Mathlib. Its definitions run, so the proofs are about an evaluator, checked against an independent reference implementation in Racket. Lean proofs show three results. The candidates of Decision^Data are exactly the graphs of the functions from the data to the decision. A named subalgebra, selection on Boolean function spaces, states exactly the properties that existential second-order logic defines, on structures whose universe is unmixed; by Fagin's theorem, these are the NP properties. And Φ, a translation within the algebra from a solution set to one unrestricted relation with the shape of a constraint model, keeps its meaning: RassoLean's Φ, which takes decisions over finite domains, is proved faithful wherever it gives a result. An appendix lists the algebraic laws of the four algebras, each with its status: Lean proves 128 of them, and for 8 a counterexample, checked in Lean, shows that the law fails. This report is a draft; new versions will follow as the research progresses, and we invite comments.
 
 ## Quick start
 
@@ -45,10 +45,10 @@ library to your `lakefile.toml`:
     [[require]]
     name = "rasso-lean"
     git = "https://github.com/ular-project/rasso-lean"
-    rev = "v0.1.3"
+    rev = "v0.1.4"
 
 Run `lake update` to fetch it. Then `import Rasso`, and `import ConstraintDB` or
-`import Coddstheorem` for those results. `rev` pins the latest release, v0.1.3; `main` may be newer. A later tag gives a later version.
+`import Coddstheorem` for those results. `rev` pins the latest release, v0.1.4; `main` may be newer. A later tag gives a later version.
 
 ## Licence
 

@@ -3,7 +3,7 @@
 
 This chapter gives multi-solution sets. Some problems decide several things at once, each over its own data, such as a facility location problem: which facilities to open, and which customer each one serves (Example [11.3](#ex-r2-facility)). A multi solution set decides several solution sets together, with conditions across them. Each of its candidates is a database (Definition [6.2](finite.md#def-r2-db)).
 
-Deciding several relations together is the shape of an existential second-order sentence with several second-order variables, as Chapter [12](eso.md) shows. NP-Alg guesses several relations in the same way [[51](references.md#mancini_2004_declarative.constraint.modelling.specification.level), § 8.2]. A solution of an equation in relational algebra is a database over its variables [[10](references.md#biskup_2004_solving.equations.in.relational.algebra), Definition 3.1], and each possible world of Koch’s world-set algebra is a database [[42](references.md#koch_2009_compositional.query.algebra.second.order), § 1]. A constraint model in MiniZinc may have several arrays of decision variables, linked by its constraints [[55](references.md#nethercote_2007_minizinc.standard.cp.modelling.language)].
+Deciding several relations together is the shape of an existential second-order sentence with several second-order variables, as Chapter [12](eso.md) shows. NP-Alg guesses several relations in the same way [[53](references.md#mancini_2004_declarative.constraint.modelling.specification.level), § 8.2]. A solution of an equation in relational algebra is a database over its variables [[10](references.md#biskup_2004_solving.equations.in.relational.algebra), Definition 3.1], and each possible world of Koch’s world-set algebra is a database [[44](references.md#koch_2009_compositional.query.algebra.second.order), § 1]. A constraint model in MiniZinc may have several arrays of decision variables, linked by its constraints [[57](references.md#nethercote_2007_minizinc.standard.cp.modelling.language)].
 
 <a id="sec-11-1"></a>
 ## 11.1 Multi-solution sets
@@ -14,7 +14,7 @@ Deciding several relations together is the shape of an existential second-order 
 
 > Let $`U_1, \ldots , U_m`$ be solution sets and $`n_1, \ldots , n_m`$ distinct names, the *members*. A *candidate* of the multi-solution set is a database that gives each name $`n_i`$ one candidate of $`U_i`$.
 >
-> $`\omega _{\mathrm{msol}}[n_1\ U_1, \ldots , n_m\ U_m](c)`$ is the multi-solution set of the candidates for which the condition $`c`$ holds. Inside $`c`$, the name $`n_i`$ stands for that candidate’s relation for $`n_i`$. So $`c`$ can relate the members to each other. With no condition, every candidate is kept.
+> $`\omega _{\mathrm{msol}}[n_1\ U_1, \ldots , n_m\ U_m](c)`$ is the multi-solution set of the candidates for which the condition $`c`$ holds. Inside $`c`$, the name $`n_i`$ stands for that candidate’s relation for $`n_i`$. So $`c`$ can relate the members to each other. Without any conditions, every candidate is kept.
 
 Uses: [Definition 9.1](sol.md#def-r2-sol), [Definition 6.2](finite.md#def-r2-db), [Definition 9.2](sol.md#def-r2-cond).<br>
 Lean: [`Rasso.Msol`](../Rasso/Eval.lean#L114-L117).
@@ -133,7 +133,7 @@ Lean: [`Rasso.Expr.eval`](../Rasso/Eval.lean#L366-L561), [`Rasso.eval_sigmaMsol_
 >     (.dbRef "Assign" (.flattenMsol none (.name "Best"))))]
 > ```
 >
-> `Open` decides, for each site, whether it is open, and `Assign` decides, for each customer, its site. The condition of `Plan` relates the two members: every site that a customer uses is open. $`10`$ plans pass the condition: one opens `s1` only, one `s2` only, and eight open both. The cheapest opens `s2` only and serves every customer from it, at cost $`3 + 4 + 2 + 1 = 10`$. RassoLean’s evaluator gives this answer for the program with the tables’ data in place of $`D`$, as the release’s examples hold it.
+> `Open` decides, for each site, whether it is open, and `Assign` decides, for each customer, its site. The condition of `Plan` relates the two members: every site that a customer uses is open. $`10`$ plans pass the condition: one opens `s1` only, one `s2` only, and eight open both. The cheapest opens `s2` only and serves every customer from it, at cost $`3 + 4 + 2 + 1 = 10`$. RassoLean’s evaluator gives this answer for the program with the tables’ data in place of $`D`$, as the release’s examples contain it.
 
 Uses: [Definition 11.1](#def-r2-msol), [Definition 11.2](#def-r2-msol-ops), [Definition 6.2](finite.md#def-r2-db).
 
@@ -142,7 +142,7 @@ Uses: [Definition 11.1](#def-r2-msol), [Definition 11.2](#def-r2-msol-ops), [Def
 
 We have yet to explore:
 
-- channelling constraints in constraint programming, which link two models of one problem, each with its own decision variables [[17](references.md#cheng_1999_increasing.constraint.propagation.redundant.modeling), [34](references.md#hnich_2004_dual.modelling.permutation.injection.problems)]. We expect that a dual model is a multi-solution set of two members, $`\mathit{Decision}^{\mathit{Data}}`$ and $`(\mathit{Data}+ 1)^{\mathit{Decision}}`$, where the extra value marks a decision value that is not used, and is dropped when the function is a bijection. This needs the decision to be finite, since it is the data of the second member. Since a candidate is held as its graph, and the named perspective makes a relation and its converse the same, the channel would then be one condition: the two graphs are equal, once the extra value is removed. Whether this holds beyond dual models, for channels between a function and a 0/1 matrix or a set (Chapter [10](fspace.md)), and whether $`\Phi`$ (Chapter [13](phi.md)) passes such a channel to a solver in a form that propagates well, is to be explored;
+- channelling constraints in constraint programming, which link two models of one problem, each with its own decision variables [[18](references.md#cheng_1999_increasing.constraint.propagation.redundant.modeling), [36](references.md#hnich_2004_dual.modelling.permutation.injection.problems)]. A dual model may be a multi-solution set of two members, $`\mathit{Decision}^{\mathit{Data}}`$ and $`(\mathit{Data}+ 1)^{\mathit{Decision}}`$, whose channel is one condition: the two graphs are equal, up to the extra value. Whether channels of other kinds, between a function and a 0/1 matrix or a set (Chapter [10](fspace.md)), are also one condition, and how $`\Phi`$ (Chapter [13](phi.md)) passes such a channel to a solver, is to be explored;
 
 A multi-solution set decides several relations, as an existential second-order sentence quantifies several. The next chapter makes this precise, for the properties that existential second-order logic defines.
 

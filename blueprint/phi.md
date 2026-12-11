@@ -1,11 +1,13 @@
 <a id="chap-r2-phi"></a>
 # 13 $`\Phi`$: from solution sets to one relation
 
-A solution set $`\mathit{Decision}^{\mathit{Data}}`$ has $`|\mathit{Decision}|^{|\mathit{Data}|}`$ candidates. The evaluator of Chapter [9](sol.md) lists every candidate and tests the conditions on each. That enumeration defines the meaning of Rasso. It is exact, and it takes time exponential in $`|\mathit{Data}|`$. When the function space is large, the candidates are too many to list; when it is infinite, as with a decision over the integers, they cannot be listed at all. Such a problem is searched instead, and search takes it in a flat form.
+A solution set $`\mathit{Decision}^{\mathit{Data}}`$ has $`|\mathit{Decision}|^{|\mathit{Data}|}`$ candidates. The evaluator of Chapter [9](sol.md) lists every candidate and tests the conditions on each. That enumeration defines the meaning of Rasso. It is exact, and it takes time exponential in $`|\mathit{Data}|`$. When the function space is large, the candidates are too many to list; when it is infinite, as with a decision over the integers, they cannot be listed at all. Such a problem is searched instead.
 
-This chapter defines $`\Phi`$, which lowers a solution set, or a multi-solution set, to one unrestricted relation (Chapter [7](unrestricted.md)), the *flat relation*. Its attributes are the *cells*, one for each pair of a data tuple and a decision attribute, each with that attribute’s domain. Its characteristic function is the conditions, written as one Boolean term over the cells. Each tuple of the flat relation gives one candidate, and the candidates that the tuples give are exactly the candidates of the solution set. In a solver’s terms, the flat relation is a constraint model: each attribute is a *variable* with its domain, and the characteristic function is one *constraint*. A constraint solver, a SAT solver or a mixed integer solver takes a problem in this form.
+This chapter defines $`\Phi`$, a translation within the algebra that lowers a solution set, or a multi-solution set, to one unrestricted relation (Chapter [7](unrestricted.md)), the *flat relation*. Its attributes are the *cells*, one for each pair of a data tuple and a decision attribute, each with that attribute’s domain. Its characteristic function is the conditions, written as one Boolean term over the cells. Wherever $`\Phi`$ gives a flat relation, its tuples that cover exactly the cells correspond one to one with the candidates of the solution set (Theorems [13.10](#thm-r2-phi-cells) and [13.11](#thm-r2-phi-lift)). $`\Phi`$ is a partial evaluation: the data are known, the decisions stay symbolic, and the conditions are evaluated as far as the data allow.
 
-$`\Phi`$ comes from the Rasso paper [[58](references.md#pratten_2025_relational.algebras.subset.selection.optimisation), Appendix G]. The idea of lowering a model to variables and one constraint is not new. Essence states a problem with decision variables of function and relation type [[26](references.md#frisch_2008_essence.constraint.language.specifying.combinatorial)], and Conjure can lower each such variable to a matrix of first-order variables, one for each element of its domain [[4](references.md#akgun_2022_conjure.automatic.generation.constraint.models)]. MiniZinc compiles a model to FlatZinc, a flat list of variables and constraints [[55](references.md#nethercote_2007_minizinc.standard.cp.modelling.language)]. Answer set programming grounds a program before it solves it [[28](references.md#gebser_2013_answer.set.solving.in.practice)]. NP-Alg [[16](references.md#cadoli_2007_relational.algebra.sql.constraint.modelling)] also translates guessed relations to a solver.
+An unrestricted relation already has the shape of a constraint model: each attribute is a *variable* with its domain, and the characteristic function is one *constraint*. Constraint solvers, SAT solvers and mixed integer solvers take problems in this shape, so the flat relation is where search can begin.
+
+$`\Phi`$ comes from the Rasso paper [[60](references.md#pratten_2025_relational.algebras.subset.selection.optimisation), Appendix G]. The idea of lowering a model to variables and one constraint is not new. Essence states a problem with decision variables of function and relation type [[27](references.md#frisch_2008_essence.constraint.language.specifying.combinatorial)], and Conjure can lower each such variable to a matrix of first-order variables, one for each element of its domain [[4](references.md#akgun_2022_conjure.automatic.generation.constraint.models)]. MiniZinc compiles a model to FlatZinc, a flat list of variables and constraints [[57](references.md#nethercote_2007_minizinc.standard.cp.modelling.language)]. Answer set programming grounds a program before it solves it [[30](references.md#gebser_2013_answer.set.solving.in.practice)]. NP-Alg [[17](references.md#cadoli_2007_relational.algebra.sql.constraint.modelling)] also translates guessed relations to a solver.
 
 <a id="sec-13-1"></a>
 ## 13.1 Where $`\Phi`$ stands
@@ -20,10 +22,10 @@ Chapter [12](eso.md) proves its theorems about Rasso’s evaluator, `Expr.eval`
 
 Rasso’s aim is to state a problem precisely. $`\Phi`$ states the same problem in another form. How a solver finds tuples of the flat relation, and which tuple it finds first, is outside the algebra.
 
-<a id="sec-13-1-does-not-optimise"></a>
-**$`\Phi`$ does not optimise.**
+<a id="sec-13-1-is-mechanical"></a>
+**$`\Phi`$ is mechanical.**
 
-$`\Phi`$ translates that meaning mechanically: one cell for each data tuple and decision attribute, and the conditions as the evaluator interprets them. It makes no choice. Conjure, by contrast, chooses among several representations of each abstract decision variable, and selects one of the models that result [[4](references.md#akgun_2022_conjure.automatic.generation.constraint.models)]; Savile Row then improves the chosen model, by common subexpression elimination among other reformulations [[56](references.md#nightingale_2017_automatically.constraint.models.savile.row)]. DeQL’s Planner rewrites the problem before it lowers it: it detects structure in the query, such as a bipartite pattern of supply and demand, and selects a formulation to suit it. In its demonstration, a transportation problem solved as min-cost network flow rather than as a mixed integer program reaches the same optimum thirty times faster [[13](references.md#brucato_2026_deql.studio.declarative.decision.making)]. Which flat relation a solver searches fastest is outside $`\Phi`$.
+$`\Phi`$ translates the meaning of a statement mechanically: one cell for each data tuple and decision attribute, and the conditions as the evaluator interprets them. Conjure, by contrast, chooses among several representations of each abstract decision variable, and selects one of the models that result [[4](references.md#akgun_2022_conjure.automatic.generation.constraint.models)]; Savile Row then improves the chosen model by common subexpression elimination among other reformulations [[58](references.md#nightingale_2017_automatically.constraint.models.savile.row)]. DeQL’s Planner rewrites the problem before it lowers it: it detects structure in the query, such as a bipartite pattern of supply and demand, and selects a formulation to suit it. In its demonstration, a transportation problem solved as min-cost network flow rather than as a mixed integer program reaches the same optimum thirty times faster [[13](references.md#brucato_2026_deql.studio.declarative.decision.making)]. Which flat relation a solver searches fastest is outside $`\Phi`$.
 
 <a id="sec-13-1-the-symbol"></a>
 **The symbol.**
@@ -54,7 +56,7 @@ Lean: [`Rasso.Phi.Chain`](../Rasso/Phi/Fragment.lean#L468-L474), [`Rasso.Phi.Lev
 
 **Definition 13.2 (Conditions that $`\Phi`$ translates).** ✓
 
-> In a condition, a *leaf* is an expression that does not mention the candidate and holds no solution-set form. $`\Phi`$ translates a condition built from `∧`, `∨`, `¬`, `has_subset` of a leaf, and relational expressions over the candidate. Such an expression is the candidate, a leaf, $`\gamma`$, extend or a join. Its terms use the known operators, with no float.
+> In a condition, a *leaf* is an expression that does not mention the candidate and contains no solution-set form. $`\Phi`$ translates a condition built from `∧`, `∨`, `¬`, `has_subset` of a leaf, and relational expressions over the candidate. Such an expression is the candidate, a leaf, $`\gamma`$, extend or a join. Its terms use the known operators, with no float.
 
 Uses: [Definition 9.2](sol.md#def-r2-cond), [Definition 13.1](#def-r2-phi-chain).<br>
 Lean: [`Rasso.PhiCond`](../Rasso/Phi/Fragment.lean#L395-L400), [`Rasso.PhiExpr`](../Rasso/Phi/Fragment.lean#L330-L336), [`Rasso.PhiTerm`](../Rasso/Phi/Fragment.lean#L243-L247), [`Rasso.PhiAgg`](../Rasso/Phi/Fragment.lean#L281-L287), [`Rasso.IsLeaf`](../Rasso/Phi/Fragment.lean#L207).
@@ -79,7 +81,7 @@ Lean: [`Rasso.Phi.cellName`](../Rasso/Phi/Phi.lean#L563-L564).
 
 > $`\Phi`$ of a statement in the fragment gives:
 >
-> - the solution set’s heading, data then decision, and its decision attributes;
+> - the solution set’s heading, data, then decision, and its decision attributes;
 > - the *symbolic candidate*: data tuple $`i`$ with the cell $`a_i`$ in place of each decision attribute $`a`$;
 > - the cells, each with its domain;
 > - the *term*: the decision’s own term on every copy, then each level’s condition, evaluated over the symbolic candidate, all joined by `∧` and simplified.
@@ -187,20 +189,27 @@ As RassoLean terms:
            .val (.int 500)]]))]
 ```
 
-The term has one constraint for each ingredient: bananas, butter, flour, sugar and cocoa, in turn. Each says that the two cakes together use no more of the ingredient than the stock. These are the constraints of the MiniZinc model of the problem [[68](references.md#stuckey_2026_the.minizinc.handbook), § 2.1.2], which $`\Phi`$ derives from the relational condition. The term holds on $`12`$ of the $`10\, 201`$ assignments of the cells, and they give the $`12`$ batches that pass the condition. By the theorems of Section [13.7](#sec-r2-phi-theorems), these are exactly the candidates that the evaluator accepts. RassoLean’s $`\Phi`$ gives the same five constraints, in another order, and names the cells `qty1` and `qty2`.
+The term has one constraint for each ingredient: bananas, butter, flour, sugar and cocoa, in turn. Each says that the two cakes together use no more of the ingredient than the stock. These are the constraints of the MiniZinc model of the problem [[70](references.md#stuckey_2026_the.minizinc.handbook), § 2.1.2], which $`\Phi`$ derives from the relational condition. The term holds on $`12`$ of the $`10\, 201`$ assignments of the cells, and they give the $`12`$ batches that pass the condition. By Theorem [13.11](#thm-r2-phi-lift), these are exactly the candidates that the evaluator accepts. RassoLean’s $`\Phi`$ gives the same five constraints, in another order, and names the cells `qty1` and `qty2`.
 
-<a id="sec-r2-phi-theorems"></a>
-## 13.7 What the theorems say
+A statement added after the flat relation lists the $`12`$ assignments on which the term holds. In $`\rho \alpha`$:
 
-Together, Theorems B, C and B$`'`$ give that wherever RassoLean’s $`\Phi`$ gives a flat relation, it is a faithful restatement: its tuples that cover exactly the cells correspond one to one, by $`\mathrm{subst}`$, with the statement’s candidates (or databases), the term holds exactly on those the evaluator accepts, and the key keeps its value. We welcome comments on these statements and on the limits of the fragment.
+```
+Assignments := ℰ[all](Flat)
+```
+
+As RassoLean terms:
+
+```
+[("Assignments", .enum .all none (.name "Flat"))]
+```
 
 <a id="sec-r2-phi-racket"></a>
-## 13.8 Checked against Racket
+## 13.7 Checked against Racket
 
 Lean’s $`\Phi`$ and Racket’s `phi` are compared on a fixed set of 500 random programs, with the cells compared up to a renaming (a bijection between the two implementations’ names). Wherever both give a flat relation, the two agree. Racket’s `phi-msol` was not compared: the differential harness observed solution sets only.
 
-<a id="sec-13-9"></a>
-## 13.9 Not covered
+<a id="sec-13-8"></a>
+## 13.8 Not covered
 
 - **Infinite decision domains.** RassoLean’s $`\Phi`$ lists the domain of each decision attribute, so it takes finite decision domains only, and its theorems cover those. $`\Phi`$ itself, as an algebraic lowering, does not need the domain listed.
 - **Floats.** Racket checks a solver’s float answers within a tolerance. A theorem about floats needs that tolerance in its statement.
@@ -208,16 +217,16 @@ Lean’s $`\Phi`$ and Racket’s `phi` are compared on a fixed set of 500 random
 - **An $`\mathcal{E}_\mathrm{sol}`$ inside a statement**, for example under $`\mathrm{flatten}`$. Only a statement that is itself an $`\mathcal{E}_\mathrm{sol}`$ has its key flattened.
 - **A solver’s input format.** The flat relation is the input in the abstract; writing it in a given solver’s format is a separate step.
 
-<a id="sec-13-10"></a>
-## 13.10 Traditions to explore
+<a id="sec-13-9"></a>
+## 13.9 Traditions to explore
 
 We have yet to explore:
 
 - model expansion, which takes a search problem as the expansion of a structure to a model of a sentence, and its systems;
-- grounding, which writes a second-order guess over a finite structure as one propositional variable for each tuple it might hold, as $`\Phi`$ writes one variable for each cell; answer set programming grounds so, beyond the comparison at the opening of this chapter, with its own treatment of aggregates.
-- Conjure’s choice among several representations of a function or relation variable, where $`\Phi`$ has one;
+- grounding, which writes a second-order guess over a finite structure as one propositional variable for each tuple it might contain, as $`\Phi`$ writes one variable for each cell; answer set programming grounds so, beyond the comparison at the opening of this chapter, with its own treatment of aggregates;
+- Conjure’s choice among several representations of a function or relation variable, where $`\Phi`$ has one.
 
-$`\Phi`$ ends the development: Rasso states a search problem, and $`\Phi`$ writes it in the form a solver takes. The next chapter says how the Lean rendering is checked against the Racket implementation, and which proofs come next.
+$`\Phi`$ keeps a solution set within the algebra: the flat relation restates it as one unrestricted relation, from which search can begin. The next chapter says how the Lean rendering is checked against the Racket implementation.
 
 <a id="properties"></a>
 ## Properties
@@ -226,7 +235,7 @@ Each property is proved in `Rasso/Phi/Theorems/` with no `sorry`. The proofs fol
 
 <a id="thm-r2-phi-square"></a>
 
-**Theorem 13.8 (B: the square).** ✓
+**Theorem 13.8 (The square).** ✓
 
 > Let $`\Phi`$ succeed on a statement, with result $`F`$. For every assignment $`x`$ that respects the cells, the term of $`F`$ evaluates on $`x`$ to a Boolean $`b`$, and $`\mathrm{accepts}(\mathrm{subst}(F, x))`$ gives the same $`b`$.
 
@@ -236,7 +245,7 @@ Lean: [`Rasso.Phi.phi_square`](../Rasso/Phi/Theorems/Square.lean#L694-L702).<br>
 
 <a id="thm-r2-phi-no-refusal"></a>
 
-**Theorem 13.9 (D: no refusal).** ✓
+**Theorem 13.9 (No refusal).** ✓
 
 > Let $`\Phi`$ succeed, with result $`F`$. For every assignment $`x`$ that respects the cells, $`\mathrm{accepts}(\mathrm{subst}(F, x))`$ does not refuse.
 
@@ -244,11 +253,11 @@ Uses: [Theorem 13.8](#thm-r2-phi-square).<br>
 Lean: [`Rasso.Phi.phi_no_refusal`](../Rasso/Phi/Theorems/Square.lean#L704-L708).<br>
 [Proof sketch](proofs.md#sketch-thm-r2-phi-no-refusal).
 
-D says nothing about a finite relation that no assignment gives.
+Theorem [13.9](#thm-r2-phi-no-refusal) is about the finite relations that assignments give.
 
 <a id="thm-r2-phi-cells"></a>
 
-**Theorem 13.10 (C: the cells and the candidates).** ✓
+**Theorem 13.10 (The cells and the candidates).** ✓
 
 > Let $`\Phi`$ succeed on a statement, with result $`F`$. The statement unfolds to a chain whose $`\omega _\mathrm{sol}(\mathit{Data}, \mathit{Decision})`$ has the candidates $`C`$. Then:
 >
@@ -260,11 +269,11 @@ Uses: [Definition 13.5](#def-r2-phi-subst).<br>
 Lean: [`Rasso.Phi.phi_cells`](../Rasso/Phi/Theorems/Cells.lean#L389-L402), [`Rasso.Phi.phi_cells_agree`](../Rasso/Phi/Theorems/Cells.lean#L330-L357), [`Rasso.Phi.substitute_congr`](../Rasso/Phi/Theorems/Cells.lean#L371-L387).<br>
 [Proof sketch](proofs.md#sketch-thm-r2-phi-cells).
 
-C is about the candidates of the chain’s $`\omega _\mathrm{sol}`$. The levels’ conditions select from them. B$`'`$ adds the conditions.
+Theorem [13.10](#thm-r2-phi-cells) is about the candidates of the chain’s $`\omega _\mathrm{sol}`$. The levels’ conditions select from them, and Theorem [13.11](#thm-r2-phi-lift) adds the conditions.
 
 <a id="thm-r2-phi-lift"></a>
 
-**Theorem 13.11 (B$`'`$: the statement’s candidates).** ✓
+**Theorem 13.11 (The statement’s candidates).** ✓
 
 > Let $`\Phi`$ succeed on statement $`k`$, with result $`F`$, and let the statements before $`k`$ run without refusal. Then statement $`k`$ evaluates without refusal to a solution set $`S`$ with the heading of $`F`$, and:
 >
@@ -277,7 +286,7 @@ Lean: [`Rasso.Phi.phi_lift`](../Rasso/Phi/Theorems/Lift.lean#L345-L361).<br>
 
 <a id="thm-r2-phi-key"></a>
 
-**Theorem 13.12 (K: the key).** ✓
+**Theorem 13.12 (The key).** ✓
 
 > Let $`\Phi`$ of the key succeed, with result $`F`$ and term $`t`$. For every assignment $`x`$ that respects the cells, $`t`$ evaluates on $`x`$ to a value $`v`$, and $`\mathrm{key}(\mathrm{subst}(F, x)) = v`$.
 
@@ -285,11 +294,11 @@ Uses: [Definition 13.6](#def-r2-phi-key), [Definition 13.5](#def-r2-phi-subst).<
 Lean: [`Rasso.Phi.phiKey_sound`](../Rasso/Phi/Theorems/Key.lean#L17-L80).<br>
 [Proof sketch](proofs.md#sketch-thm-r2-phi-key).
 
-K is about the key’s value, of any kind, not only a number. $`\Phi`$ restates the key. A solver that maximises or minimises it does work outside the algebra.
+Theorem [13.12](#thm-r2-phi-key) is about the key’s value, of any kind, numbers included. $`\Phi`$ restates the key; a solver that maximises or minimises the key does work outside the algebra.
 
 <a id="thm-r2-phi-msol-square"></a>
 
-**Theorem 13.13 (M: the square for databases).** ✓
+**Theorem 13.13 (The square for databases).** ✓
 
 > Let $`\Phi`$ succeed on a multi-solution set statement, with result $`M`$. For every assignment $`x`$ that respects the cells, the term of $`M`$ evaluates on $`x`$ to a Boolean $`b`$, and $`\mathrm{acceptsMsol}(\mathrm{msubst}(M, x))`$ gives the same $`b`$.
 
@@ -299,7 +308,7 @@ Lean: [`Rasso.Phi.msol_square`](../Rasso/Phi/Theorems/Msol.lean#L445-L457).<br>
 
 <a id="thm-r2-phi-msol-lift"></a>
 
-**Theorem 13.14 (M$`'`$: the statement’s databases).** ✓
+**Theorem 13.14 (The statement’s databases).** ✓
 
 > Let $`\Phi`$ succeed on statement $`k`$, a multi-solution set, with result $`M`$, and let the statements before $`k`$ run without refusal. Then statement $`k`$ evaluates without refusal to a multi-solution set, and:
 >
@@ -312,7 +321,7 @@ Lean: [`Rasso.Phi.phiMsol_lift`](../Rasso/Phi/Theorems/MsolLift.lean#L656-L699).
 
 <a id="thm-r2-phi-msol-cells"></a>
 
-**Theorem 13.15 (C for databases).** ✓
+**Theorem 13.15 (The cells for databases).** ✓
 
 > Let $`\Phi`$ succeed on a multi-solution set’s chain, with result $`M`$. Two assignments that respect and cover exactly the cells, and give the same database, are equal.
 
@@ -322,7 +331,7 @@ Lean: [`Rasso.Phi.msol_cells_inj`](../Rasso/Phi/Theorems/MsolLift.lean#L701-L723
 
 <a id="thm-r2-phi-msol-key"></a>
 
-**Theorem 13.16 (K for databases).** ✓
+**Theorem 13.16 (The key for databases).** ✓
 
 > Let $`\Phi`$ succeed on the key of an $`\mathcal{E}_{\mathrm{msol}}`$ statement, with result $`M`$ and term $`t`$. For every assignment $`x`$ that respects the cells, $`t`$ evaluates on $`x`$ to a value $`v`$, and the evaluator’s key on $`\mathrm{msubst}(M, x)`$ is $`v`$.
 
