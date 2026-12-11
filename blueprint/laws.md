@@ -1,7 +1,7 @@
 <a id="chap-r2-laws"></a>
 # B The laws of the Rasso algebras
 
-This appendix lists the algebraic laws of each Rasso algebra: finite relations, unrestricted relations, solution sets, multi-solution sets, and the boundary operators. It covers the laws of the algebras of the Rasso paper [[58](references.md#pratten_2025_relational.algebras.subset.selection.optimisation)], as extended by this technical report. Each law has a status. The chapters cite results from this appendix; its laws are not needed to follow them.
+This appendix lists the algebraic laws of each Rasso algebra: finite relations, unrestricted relations, solution sets, multi-solution sets, and the boundary operators. It covers the laws of the algebras of the Rasso paper [[60](references.md#pratten_2025_relational.algebras.subset.selection.optimisation)], as extended by this technical report. Each law has a status. The chapters cite results from this appendix, and can be read without it.
 
 The Lean proofs of these laws were developed with Claude (Anthropic). Lean checks each proof against its statement. The proofs, and whether the statements say what we intend, are being investigated, and we welcome readers’ checks.
 
@@ -63,7 +63,7 @@ The tables write each Lean name without its first part, `Rasso`.
 <a id="sec-r2-laws-finite"></a>
 ## B.2 Finite relations
 
-These are the laws of Codd’s relational algebra ([[19](references.md#codd_1972_relational.completeness.data.base.sublanguages)], a closed set of operators; [[20](references.md#codd_1970_relational.model.data.large.shared)] has some of them), for Rasso’s finite relations (Chapter [6](finite.md)). The standard algebraic equivalences are in textbooks [[1](references.md#abiteboul_1995_foundations.of.databases), the chapter on the algebra and on optimisation]. TABLE\_DEE and TABLE\_DUM are Darwen’s [[21](references.md#date_2007_databases.types.relational.model.third)]: DEE is the identity of $`\bowtie`$, and $`r \bowtie \mathrm{DUM}`$ is the empty relation over the heading of $`r`$.
+These are the laws of Codd’s relational algebra ([[20](references.md#codd_1972_relational.completeness.data.base.sublanguages)], a closed set of operators; [[21](references.md#codd_1970_relational.model.data.large.shared)] has some of them), for Rasso’s finite relations (Chapter [6](finite.md)). The standard algebraic equivalences are in textbooks [[1](references.md#abiteboul_1995_foundations.of.databases), the chapter on the algebra and on optimisation]. TABLE\_DEE and TABLE\_DUM are Darwen’s [[22](references.md#date_2007_databases.types.relational.model.third)]: DEE is the identity of $`\bowtie`$, and $`r \bowtie \mathrm{DUM}`$ is the empty relation over the heading of $`r`$.
 
 <a id="proposition-B-1"></a>
 
@@ -145,7 +145,7 @@ Lean: [`Rasso.FinrelLaws.Examples.union_self_gap`](../Rasso/Laws/FinrelExamples.
 <a id="sec-r2-laws-unrestricted"></a>
 ## B.3 Unrestricted relations
 
-An unrestricted relation is a heading and a term (Chapter [7](unrestricted.md)). Relations given by constraints and closed under the algebra are the constraint databases of Kanellakis, Kuper and Revesz [[40](references.md#kanellakis_1995_constraint.query.languages)], with an algebra by Goldin and Kanellakis [[31](references.md#goldin_1996_constraint.query.algebras)]. Their closure includes projection, by quantifier elimination. Rasso has $`\pi`$ on an unrestricted relation only for the classes it recognises.
+An unrestricted relation is a heading and a term (Chapter [7](unrestricted.md)). Relations given by constraints and closed under the algebra are the constraint databases of Kanellakis, Kuper and Revesz [[42](references.md#kanellakis_1995_constraint.query.languages)], with an algebra by Goldin and Kanellakis [[33](references.md#goldin_1996_constraint.query.algebras)]. Their closure includes projection, by quantifier elimination. Rasso has $`\pi`$ on an unrestricted relation only for the classes it recognises.
 
 For one heading, the total unrestricted relations satisfy the laws of a Boolean algebra; that they form one also needs the operators to respect equivalence, which is argued. The finite relations are then its ideal of finite elements.
 
@@ -211,7 +211,7 @@ Lean: [`Rasso.UnrelLaws.Examples.congruence_needs_total`](../Rasso/Laws/UnrelExa
 <a id="sec-r2-laws-unrestricted-the-order-of-relations"></a>
 **The order of relations.**
 
-These facts are about the order $`\subseteq`$ on one heading, and about the *relational lattice* across headings of Spight and Tropashko [[67](references.md#spight_2006_first.steps.in.relational.lattice)], studied by Litak, Mikulás and Hidders [[47](references.md#litak_2014_relational.lattices.databases.universal.algebra)]. Inner union is $`\pi _{H_r \cap H_s} r \cup \pi _{H_r \cap H_s} s`$. It is not a Rasso operator.
+These facts are about the order $`\subseteq`$ on one heading, and about the *relational lattice* across headings of Spight and Tropashko [[69](references.md#spight_2006_first.steps.in.relational.lattice)], studied by Litak, Mikulás and Hidders [[49](references.md#litak_2014_relational.lattices.databases.universal.algebra)]. Inner union is $`\pi _{H_r \cap H_s} r \cup \pi _{H_r \cap H_s} s`$. It is not a Rasso operator.
 
 | **Group** | **Law** | **Status** | **Lean** | **Notes** |
 |---|---|---|---|---|
@@ -229,7 +229,7 @@ These facts are about the order $`\subseteq`$ on one heading, and about the *rel
 <a id="sec-r2-laws-sol"></a>
 ## B.4 Solution sets
 
-The solution-set operators are those of the Rasso paper [[58](references.md#pratten_2025_relational.algebras.subset.selection.optimisation)], in Rasso’s form (Chapter [9](sol.md)). The laws of exponents and why they matter are in Chapter [10](fspace.md).
+The solution-set operators are those of the Rasso paper [[60](references.md#pratten_2025_relational.algebras.subset.selection.optimisation)], in Rasso’s form (Chapter [9](sol.md)). The laws of exponents and why they matter are in Chapter [10](fspace.md).
 
 <a id="sec-B-4-1"></a>
 ### B.4.1 Selection on a list of candidates

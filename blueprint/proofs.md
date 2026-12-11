@@ -1,7 +1,7 @@
 <a id="chap-r2-proofs"></a>
 # A Proof sketches
 
-The chapters state their properties without proofs. This appendix holds the prose arguments: for a property proved in Lean, a sketch of the Lean proof; for a property not proved in Lean, the argument that the text relies on. Each sketch is under the section of its chapter, and links back to the property it is for.
+The chapters state their properties without proofs. This appendix contains the prose arguments: for a property proved in Lean, a sketch of the Lean proof; for a property not proved in Lean, the argument that the text relies on. Each sketch is under the section of its chapter, and links back to the property it is for.
 
 The Lean proofs and these sketches were developed with Claude (Anthropic). Lean checks each proof against its statement; it does not check the sketches, which are prose. The proofs, the sketches, and whether the statements say what we intend are being investigated, and we welcome readers’ checks.
 
@@ -12,7 +12,7 @@ The Lean proofs and these sketches were developed with Claude (Anthropic). Lean 
 
 **Sketch for Theorem [4.5](values.md#thm-r2-value-ofrat).**
 
-The value of $`q`$ is an integer when the denominator of $`q`$ is $`1`$, and a non-integer rational otherwise. In both cases its exact number is $`q`$, so two rationals with the same value are equal.
+The value of $`q`$ is an integer when the denominator of $`q`$ is $`1`$, and a non-integer rational otherwise. In both cases, its exact number is $`q`$, so two rationals with the same value are equal.
 
 <a id="sketch-thm-r2-value-orders"></a>
 
@@ -24,13 +24,13 @@ The order on values compares lexicographically: the rank of the kind, then the n
 
 **Sketch for Theorem [4.7](values.md#thm-r2-domain-unmixed).**
 
-By cases on the domain and the two values: a kind holds values of one kind only, and a range holds integers only. For a finite set, the check made when it is written excludes the mix. On values of an unmixed domain, `=` never meets a float and an exact number, nor a symbol and a string, and so it never refuses.
+By cases on the domain and the two values: a kind contains values of one kind only, and a range contains integers only. For a finite set, the check made when it is written excludes the mix. On values of an unmixed domain, `=` never meets a float and an exact number, nor a symbol and a string, and so it never refuses.
 
 <a id="sketch-thm-r2-domain-inter"></a>
 
 **Sketch for Theorem [4.8](values.md#thm-r2-domain-inter).**
 
-By cases on the two domains, following the definition of the intersection: equal domains; two ranges; a range or `int` with a kind that holds it; or a finite domain, filtered by the other.
+By cases on the two domains, following the definition of the intersection: equal domains; two ranges; a range or `int` with a kind that contains it; or a finite domain, filtered by the other.
 
 <a id="sec-r2-proofs-tuples"></a>
 ## A.2 Headings, tuples and terms
@@ -39,7 +39,7 @@ By cases on the two domains, following the definition of the intersection: equal
 
 **Sketch for Theorem [5.4](tuples.md#thm-r2-tuple-ext).**
 
-Lean holds a tuple as a list of pairs sorted by attribute, with no attribute twice. By induction on the two lists: two sorted lists that give each attribute the same value have the same first pair, and the same rest.
+Lean stores a tuple as a list of pairs sorted by attribute, with no attribute twice. By induction on the two lists: two sorted lists that give each attribute the same value have the same first pair, and the same rest.
 
 <a id="sketch-thm-r2-tuple-order"></a>
 
@@ -87,7 +87,7 @@ Rasso’s `∧`, `∨` and `¬` evaluate every operand, and refuse when one refu
 
 **Sketch for Theorem [7.8](unrestricted.md#thm-r2-lift).**
 
-Each test $`a = t(a)`$ compares two values of the domain of $`a`$. No domain holds both a float and an exact number, nor both a symbol and a string (Lean states this as a hypothesis, which the form check guarantees), so the test does not refuse, and it is true exactly when the values are equal. Two tuples that fit one heading and agree on every attribute are equal.
+Each test $`a = t(a)`$ compares two values of the domain of $`a`$. No domain contains both a float and an exact number, nor both a symbol and a string (Lean states this as a hypothesis, which the form check guarantees), so the test does not refuse, and it is true exactly when the values are equal. Two tuples that fit one heading and agree on every attribute are equal.
 
 <a id="sketch-thm-r2-unrel-pi"></a>
 
@@ -130,21 +130,21 @@ In a heading of `rat` attributes a linear term reads as a linear form (`Rasso.Li
 <a id="sec-r2-proofs-cdb"></a>
 ## A.5 Rasso and constraint databases
 
-The proofs are in `ConstraintDB/RassoEmbedding.lean`, in the `ConstraintDB.ToRasso` namespace. The library `ConstraintDB` formalises, in the `ConstraintDB` namespace, the generalized relations of Kanellakis, Kuper and Revesz over a dense order, with the comparisons $`{\lt}`$, $`\le`$ and $`=`$, which express their others, and projection on them by eliminating one variable at a time (`ConstraintDB.GRel.elimAll`). The module imports Rasso; Rasso does not import it. A *valuation* gives each variable a rational. A generalized relation $`r`$ holds at a valuation $`v`$ when some generalized tuple of $`r`$ has all its constraints true at $`v`$. For a tuple $`t`$, $`v_t`$ is the valuation that reads the value of each attribute from $`t`$.
+The proofs are in `ConstraintDB/RassoEmbedding.lean`, in the `ConstraintDB.ToRasso` namespace. The library `ConstraintDB` formalises, in the `ConstraintDB` namespace, the generalised relations of Kanellakis, Kuper and Revesz over a dense order, with the comparisons $`{\lt}`$, $`\le`$ and $`=`$, which express their others, and projection on them by eliminating one variable at a time (`ConstraintDB.GRel.elimAll`). The module imports Rasso; Rasso does not import it. A *valuation* gives each variable a rational. A generalised relation $`r`$ holds at a valuation $`v`$ when some generalised tuple of $`r`$ has all its constraints true at $`v`$. For a tuple $`t`$, $`v_t`$ is the valuation that reads the value of each attribute from $`t`$.
 
 <a id="sketch-thm-r2-cdb-dense"></a>
 
 **Sketch for Theorem [8.1](cdb.md#thm-r2-cdb-dense).**
 
-*The translation.* A variable becomes the attribute of the same name, and a constant becomes an exact number. A constraint $`x {\lt} y`$, $`x \le y`$ or $`x = y`$ becomes the Rasso comparison of the two operands. A generalized tuple becomes the conjunction of its comparisons, and the relation the disjunction of its tuples (`ConstraintDB.ToRasso.toUnrel`).
+*The translation.* A variable becomes the attribute of the same name, and a constant becomes an exact number. A constraint $`x {\lt} y`$, $`x \le y`$ or $`x = y`$ becomes the Rasso comparison of the two operands. A generalised tuple becomes the conjunction of its comparisons, and the relation the disjunction of its tuples (`ConstraintDB.ToRasso.toUnrel`).
 
-*Faithful.* On a tuple that fits $`h`$, each attribute holds an exact number. On exact numbers, Rasso’s comparisons are the order of $`\mathbb {Q}`$, and they do not refuse. So each comparison is true exactly when its constraint holds at $`v_t`$, and `∧` and `∨` are true exactly when all, or some, of their operands are. The converse starts from a valuation $`v`$, and takes the tuple of $`v`$’s values on $`h`$. Whether $`r`$ holds depends only on the variables it mentions (`ConstraintDB.GRel.sat_congr`), and these are attributes of $`h`$.
+*Faithful.* On a tuple that fits $`h`$, each attribute has an exact number. On exact numbers, Rasso’s comparisons are the order of $`\mathbb {Q}`$, and they do not refuse. So each comparison is true exactly when its constraint holds at $`v_t`$, and `∧` and `∨` are true exactly when all, or some, of their operands are. The converse starts from a valuation $`v`$, and takes the tuple of $`v`$’s values on $`h`$. Whether $`r`$ holds depends only on the variables it mentions (`ConstraintDB.GRel.sat_congr`), and these are attributes of $`h`$.
 
 *In the class.* The term is built from `∧`, `∨` and comparisons of attributes and exact numbers, and its heading has `rat` attributes with distinct names. So the relation is well formed and in the dense-order class, and $`\pi`$ does not refuse it (Theorem [7.11](unrestricted.md#thm-r2-dense-class)).
 
-*The image.* A term of the dense-order class is put into disjunctive normal form (`ConstraintDB.ToRasso.ofDense`): `∧` becomes the intersection of generalized relations, `∨` their union, and `¬` the complement. On a dense order, the complement of a constraint is a disjunction of constraints ($`\neg (x {\lt} y)`$ is $`y \le x`$, and $`\neg (x = y)`$ is $`x {\lt} y \vee y {\lt} x`$), so the complement of a generalized relation is again one. A comparison with $`{\gt}`$ or $`\ge`$ is written with its operands swapped. Each step keeps the truth value at every $`v_t`$ (`ConstraintDB.ToRasso.ofDense_sat`). So $`U`$ and the translation of its normal form hold the same tuples. Their terms differ: Rasso does not ask for the normal form.
+*The image.* A term of the dense-order class is put into disjunctive normal form (`ConstraintDB.ToRasso.ofDense`): `∧` becomes the intersection of generalised relations, `∨` their union, and `¬` the complement. On a dense order, the complement of a constraint is a disjunction of constraints ($`\neg (x {\lt} y)`$ is $`y \le x`$, and $`\neg (x = y)`$ is $`x {\lt} y \vee y {\lt} x`$), so the complement of a generalised relation is again one. A comparison with $`{\gt}`$ or $`\ge`$ is written with its operands swapped. Each step keeps the truth value at every $`v_t`$ (`ConstraintDB.ToRasso.ofDense_sat`). So $`U`$ and the translation of its normal form contain the same tuples. Their terms differ: Rasso does not ask for the normal form.
 
-*Projection agrees.* By the part *In the class*, Theorem [7.11](unrestricted.md#thm-r2-dense-class) and Theorem [7.9](unrestricted.md#thm-r2-unrel-pi), $`\pi [A](T_h(r))`$ gives a result, and it holds $`t`$ exactly when $`t`$ fits the new heading and $`T_h(r)`$ holds some tuple $`s`$ whose restriction to $`A`$ is $`t`$. The ConstraintDB library proves that its elimination of a list of variables $`Z`$ holds at $`v`$ exactly when $`r`$ holds at some valuation that agrees with $`v`$ outside $`Z`$ (`ConstraintDB.GRel.sat_elimAll`, `ConstraintDB.ToRasso.existsAll_iff_agree`). Take $`Z`$ to be the attributes of $`h`$ that are not in $`A`$. From $`s`$, the valuation $`v_s`$ agrees with $`v_t`$ outside $`Z`$, and faithfulness gives that $`r`$ holds at it. In the other direction, a valuation $`w`$ that agrees with $`v_t`$ outside $`Z`$ and satisfies $`r`$ gives the tuple over $`h`$ with the values of $`t`$ on $`A`$ and those of $`w`$ elsewhere. Faithfulness shows that $`T_h(r)`$ holds it, and its restriction to $`A`$ is $`t`$. The two eliminations can write different terms. The library’s elimination removes one variable at a time from the normal form; it does not use the canonical form of Goldin and Kanellakis.
+*Projection agrees.* By the part *In the class*, Theorem [7.11](unrestricted.md#thm-r2-dense-class) and Theorem [7.9](unrestricted.md#thm-r2-unrel-pi), $`\pi [A](T_h(r))`$ gives a result, and it contains $`t`$ exactly when $`t`$ fits the new heading and $`T_h(r)`$ contains some tuple $`s`$ whose restriction to $`A`$ is $`t`$. The ConstraintDB library proves that its elimination of a list of variables $`Z`$ holds at $`v`$ exactly when $`r`$ holds at some valuation that agrees with $`v`$ outside $`Z`$ (`ConstraintDB.GRel.sat_elimAll`, `ConstraintDB.ToRasso.existsAll_iff_agree`). Take $`Z`$ to be the attributes of $`h`$ that are not in $`A`$. From $`s`$, the valuation $`v_s`$ agrees with $`v_t`$ outside $`Z`$, and faithfulness gives that $`r`$ holds at it. In the other direction, a valuation $`w`$ that agrees with $`v_t`$ outside $`Z`$ and satisfies $`r`$ gives the tuple over $`h`$ with the values of $`t`$ on $`A`$ and those of $`w`$ elsewhere. Faithfulness shows that $`T_h(r)`$ contains it, and its restriction to $`A`$ is $`t`$. The two eliminations can write different terms. The library’s elimination removes one variable at a time from the normal form; it does not use the canonical form of Goldin and Kanellakis.
 
 <a id="sec-r2-proofs-sol"></a>
 ## A.6 Solution sets
@@ -165,7 +165,7 @@ Filtering by a condition that may refuse is a monadic filter. On two lists with 
 
 **Sketch for Theorem [9.12](sol.md#thm-r2-join-sol).**
 
-The evaluator first checks that no data attribute of one side is decided by the other, then joins the data and the decision headings, and checks that each group of the joined data holds all of each side’s data. It then builds the candidates: for each choice of a candidate of $`U`$ for every group along $`G_U`$, it takes, for every group along $`G_V`$, the candidates of $`V`$ that agree with that choice there, and glues them. Soundness: each glued function has, along $`G_U`$, the chosen candidates of $`U`$ as its slices, and along $`G_V`$ the chosen candidates of $`V`$. Completeness: a function whose slices are candidates is glued from those slices, which are among the choices. The members keep their shape because each glued tuple is a joined data tuple with one decision tuple. Distinct choices give distinct functions, so no candidate repeats.
+The evaluator first checks that no data attribute of one side is decided by the other, then joins the data and the decision headings, and checks that each group of the joined data contains all of each side’s data. It then builds the candidates: for each choice of a candidate of $`U`$ for every group along $`G_U`$, it takes, for every group along $`G_V`$, the candidates of $`V`$ that agree with that choice there, and glues them. Soundness: each glued function has, along $`G_U`$, the chosen candidates of $`U`$ as its slices, and along $`G_V`$ the chosen candidates of $`V`$. Completeness: a function whose slices are candidates is glued from those slices, which are among the choices. The members keep their shape because each glued tuple is a joined data tuple with one decision tuple. Distinct choices give distinct functions, so no candidate repeats.
 
 <a id="sketch-thm-r2-rename-sol"></a>
 
@@ -295,7 +295,7 @@ One general lemma covers both atoms: the base relation (the data, or the member)
 
 **Sketch for Theorem [12.10](eso.md#thm-r2-eso-codd).**
 
-By induction on $`\varphi`$, one case for each line of Definition [12.4](eso.md#def-r2-eso-compile), with Lemmas [A.3](#lem-r2-eso-repv-ops) and [A.4](#lem-r2-eso-atoms). In the case $`\forall x\, \varphi`$, the result represents “not for some $`a`$, not $`\varphi`$”, which is “for all $`a`$, $`\varphi`$”. The condition: $`\varphi`$ has no free variables, so $`T(\varphi )`$ has no attributes. It holds the empty tuple exactly when $`\varphi`$ holds, and $`\gamma`$ with `bool_or` of `true` gives `true` exactly when the relation has a tuple.
+By induction on $`\varphi`$, one case for each line of Definition [12.4](eso.md#def-r2-eso-compile), with Lemmas [A.3](#lem-r2-eso-repv-ops) and [A.4](#lem-r2-eso-atoms). In the case $`\forall x\, \varphi`$, the result represents “not for some $`a`$, not $`\varphi`$”, which is “for all $`a`$, $`\varphi`$”. The condition: $`\varphi`$ has no free variables, so $`T(\varphi )`$ has no attributes. It contains the empty tuple exactly when $`\varphi`$ holds, and $`\gamma`$ with `bool_or` of `true` gives `true` exactly when the relation has a tuple.
 
 <a id="lem-r2-eso-guesses"></a>
 
@@ -337,7 +337,7 @@ Read the sentence off the query, the other half of Codd’s theorem: $`\bowtie`$
 
 The procedure reads $`r`$ back as a finite list of candidate queries, one node at a time. The members give the arities. A test “has a tuple” gives a test. The atom gadgets give atoms: the names `x_`$`v`$, `rel_`$`i`$`_`$`n`$ and `member_`$`R`$ are decoded. The operators $`\bowtie`$, $`\cup`$, $`-`$ and $`\pi`$ give the operators. Then the procedure keeps a candidate $`Q`$ when $`Q`$ is well formed and its statement is $`r`$. Equality of forms is decidable, so this check is a computation.
 
-If the answer is “yes”, $`r`$ is a Boolean selection statement, by the check. For the converse, take a well formed query $`Q`$. The read-back of its statement need not contain $`Q`$ itself, because the statement forgets three things. A member that is not listed at its arity becomes the empty relation, without its name. A projection of a variable that is not there keeps every attribute, and so it loses the variable. And a difference from the universe can be a complement or a difference with the atom $`x = x`$. For the first two, the read-back offers a candidate with a fresh name. For the third, it offers both readings. By induction on $`Q`$, some candidate is well formed, has the same variables at each node, and has the same statement as $`Q`$.
+If the answer is “yes”, $`r`$ is a Boolean selection statement, by the check. For the converse, take a well-formed query $`Q`$. The read-back of its statement need not contain $`Q`$ itself, because the statement forgets three things. A member that is not listed at its arity becomes the empty relation, without its name. A projection of a variable that is not there keeps every attribute, and so it loses the variable. And a difference from the universe can be a complement or a difference with the atom $`x = x`$. For the first two, the read-back offers a candidate with a fresh name. For the third, it offers both readings. By induction on $`Q`$, some candidate is well formed, has the same variables at each node, and has the same statement as $`Q`$.
 
 <a id="sketch-thm-r2-eso-boolsel-converse"></a>
 

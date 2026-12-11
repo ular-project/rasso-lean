@@ -2,7 +2,7 @@
 
 David R. Pratten (<David.R.Pratten@student.uts.edu.au>), Luke Mathieson (<Luke.Mathieson@uts.edu.au>)
 
-Draft v0.1.4, 23 November 2026.
+Draft v0.1.5, 11 December 2026.
 
 Source: <https://github.com/ular-project/rasso-lean>
 
@@ -13,7 +13,7 @@ DOI: [10.5281/zenodo.24461259](https://doi.org/10.5281/zenodo.24461259)
 ## Abstract
 
 Rasso is a relational language for data transformation and combinatorial search: a database states what *is*, and a search problem what *could be*, and which possibility is best. Earlier algebras state search problems by guessing a relation or a function. Rasso instead makes the space of candidate solutions, the function space $`\mathit{Decision}^{\mathit{Data}}`$, an operand, and lifts Codd's operators to act on it: selection keeps candidates, and join combines two search spaces into one. They stay within it, so search problems compose as queries do, one level up, and an order on the candidates states an objective. Rasso's values are finite relations, unrestricted relations, solution sets (sets of candidate relations) and multi-solution sets (sets of candidate databases).
-This report introduces the language bottom up and renders each construct in RassoLean, a library in core Lean 4 without Mathlib, which is also an evaluator. It is checked against a reference implementation in Racket, with which it shares no code. Lean proofs show three results. The candidates of $`\mathit{Decision}^{\mathit{Data}}`$ are exactly the graphs of the functions from the data to the decision. A named subalgebra, selection on Boolean function spaces, states exactly the properties that existential second-order logic defines, on structures whose universe is unmixed; by Fagin's theorem, which is cited, these are the NP properties. And $`\Phi`$, which translates a solution set too large to list into one constraint to be searched, keeps its meaning: RassoLean's $`\Phi`$, which takes decisions over finite domains, is proved faithful wherever it gives a result. An appendix lists the algebraic laws of the four algebras, each with its status: Lean proves 128 of them, and for 8 a counterexample, checked in Lean, shows that the law fails. This report is a draft; new versions will follow as the research progresses, and we invite comments.
+This report introduces the language bottom up and renders each construct in RassoLean, a library in core Lean 4 without Mathlib. Its definitions run, so the proofs are about an evaluator, checked against an independent reference implementation in Racket. Lean proofs show three results. The candidates of $`\mathit{Decision}^{\mathit{Data}}`$ are exactly the graphs of the functions from the data to the decision. A named subalgebra, selection on Boolean function spaces, states exactly the properties that existential second-order logic defines, on structures whose universe is unmixed; by Fagin's theorem, these are the NP properties. And $`\Phi`$, a translation within the algebra from a solution set to one unrestricted relation with the shape of a constraint model, keeps its meaning: RassoLean's $`\Phi`$, which takes decisions over finite domains, is proved faithful wherever it gives a result. An appendix lists the algebraic laws of the four algebras, each with its status: Lean proves 128 of them, and for 8 a counterexample, checked in Lean, shows that the law fails. This report is a draft; new versions will follow as the research progresses, and we invite comments.
 
 ## Contents
 
@@ -100,7 +100,7 @@ This report introduces the language bottom up and renders each construct in Rass
   - [12.1 The logic](eso.md#sec-r2-eso-logic)
   - [12.2 The construction](eso.md#sec-12-2)
   - [12.3 Selection on Boolean function spaces](eso.md#sec-12-3)
-  - [12.4 Fagin’s theorem and NP](eso.md#sec-12-4)
+  - [12.4 Fagin’s theorem and NP](eso.md#sec-r2-eso-fagin)
   - [12.5 Limits](eso.md#sec-12-5)
   - [12.6 In rhoalpha and RassoLean terms](eso.md#sec-r2-eso-examples)
   - [12.7 Traditions to explore](eso.md#sec-12-7)
@@ -112,10 +112,9 @@ This report introduces the language bottom up and renders each construct in Rass
   - [13.4 The key](phi.md#sec-13-4)
   - [13.5 Multi-solution sets](phi.md#sec-13-5)
   - [13.6 In rhoalpha and RassoLean terms](phi.md#sec-r2-phi-example)
-  - [13.7 What the theorems say](phi.md#sec-r2-phi-theorems)
-  - [13.8 Checked against Racket](phi.md#sec-r2-phi-racket)
-  - [13.9 Not covered](phi.md#sec-13-9)
-  - [13.10 Traditions to explore](phi.md#sec-13-10)
+  - [13.7 Checked against Racket](phi.md#sec-r2-phi-racket)
+  - [13.8 Not covered](phi.md#sec-13-8)
+  - [13.9 Traditions to explore](phi.md#sec-13-9)
   - [ Properties](phi.md#properties)
 - [14 Validation](validation.md)
   - [14.1 What is compared](validation.md#sec-14-1)

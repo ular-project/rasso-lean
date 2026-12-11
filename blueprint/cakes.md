@@ -1,7 +1,7 @@
 <a id="chap-r2-cakes"></a>
 # 3 The running example: cakes
 
-This report uses a running example: the cake production problem of the MiniZinc handbook [[68](references.md#stuckey_2026_the.minizinc.handbook), § 2.1.2]. The Rasso paper uses it as its main example [[58](references.md#pratten_2025_relational.algebras.subset.selection.optimisation), § 6, Figure 6]. This chapter states the problem and gives its data.
+This report uses a running example: the cake production problem of the MiniZinc handbook [[70](references.md#stuckey_2026_the.minizinc.handbook), § 2.1.2]. The Rasso paper uses it as its main example [[60](references.md#pratten_2025_relational.algebras.subset.selection.optimisation), § 6, Figure 6]. This chapter states the problem and gives its data.
 
 <a id="sec-3-1"></a>
 ## 3.1 The problem
@@ -47,4 +47,4 @@ The symbol `'Banana` names a cake in `Cakes` and an ingredient in `Inventory`. T
 <a id="sec-3-3"></a>
 ## 3.3 The answer
 
-The best batch makes two banana cakes and two chocolate cakes, for a profit of $`1700`$ cents. Example [9.8](sol.md#ex-r2-cakes) gives the program that finds it. RassoLean’s evaluator and the Racket implementation both give this answer. The release’s examples hold the program and its data.
+The best batch makes two banana cakes and two chocolate cakes, for a profit of $`1700`$ cents. Example [9.8](sol.md#ex-r2-cakes) gives the program that finds it. RassoLean’s evaluator and the Racket implementation both give this answer. The release’s examples contain the program and its data.
