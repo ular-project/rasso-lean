@@ -38,12 +38,12 @@ The results follow the development of the algebras. Each is proved in Lean unles
 <a id="sec-r2-intro-results-union-and-product-first-order-queries"></a>
 **Union and product: first-order queries.**
 
-Codd’s operators on finite relations ($`\omega`$ with rows, $`\sigma`$, $`\pi`$, $`\rho`$, $`\bowtie`$, $`\times`$, $`\cup`$, $`\cap`$ and $`-`$, with conditions that compare attributes and constants), as RassoLean’s evaluator runs them, define the same queries as the relational calculus under active-domain semantics and the domain-independent calculus, on a one-sorted schema whose domain is unmixed: Codd’s theorem, for Rasso’s operators (Theorem [6.14](finite.md#thm-r2-codd), proved in the project’s Coddstheorem library). Grouping and extend are outside the theorem.
+Codd’s operators on finite relations ($`\omega`$ with rows, $`\sigma`$, $`\pi`$, $`\rho`$, $`\bowtie`$, $`\times`$, $`\cup`$, $`\cap`$ and $`-`$, with conditions that compare attributes and constants), as RassoLean’s evaluator runs them, define the same queries as the relational calculus under active-domain semantics and the domain-independent calculus, on a one-sorted schema whose domain is unmixed: Codd’s theorem, for Rasso’s operators (Theorem [6.14](finite.md#thm-r2-codd), proved in the Coddstheorem library, which ships with RassoLean). Grouping and extend are outside the theorem.
 
 <a id="sec-r2-intro-results-unrestricted-relations"></a>
 **Unrestricted relations.**
 
-Selection, rename, join, product, union, intersection and difference extend to relations given by a term, and projection is defined on, and stays inside, each of four classes of constraint: finite domains, dense order, equality and linear arithmetic (Theorems [7.10](unrestricted.md#thm-r2-finite-class) to [7.13](unrestricted.md#thm-r2-lin-class)). For dense order over the rationals, the class is exactly the generalised relations of Kanellakis, Kuper and Revesz, and Rasso’s projection gives the same tuples as projection on their relations (Theorem [8.1](cdb.md#thm-r2-cdb-dense), proved in the project’s ConstraintDB library).
+Selection, rename, join, product, union, intersection and difference extend to relations given by a term, and projection is defined on, and stays inside, each of four classes of constraint: finite domains, dense order, equality and linear arithmetic (Theorems [7.10](unrestricted.md#thm-r2-finite-class) to [7.13](unrestricted.md#thm-r2-lin-class)). For dense order over the rationals, the class is exactly the generalised relations of Kanellakis, Kuper and Revesz, and Rasso’s projection gives the same tuples as projection on their relations (Theorem [8.1](cdb.md#thm-r2-cdb-dense), proved in the ConstraintDB library, which ships with RassoLean).
 
 <a id="sec-r2-intro-results-the-exponential"></a>
 **The exponential.**

@@ -26,7 +26,7 @@ In Rasso, *unrestricted relation* names the representation, a heading and a term
 
 The four classes are finite domains, dense order over the rationals, equality over an infinite domain, and linear arithmetic over the rationals. Their eliminations are classical. The dense-order elimination is Fourier’s method for order constraints [[64](references.md#schrijver_1986_theory.linear.and.integer.programming)]. Quantifier elimination for dense linear order without endpoints is due to Langford [[47](references.md#langford_1926_some.theorems.on.deducibility)]. Kanellakis, Kuper and Revesz eliminate quantifiers for dense order through r-configurations [[42](references.md#kanellakis_1995_constraint.query.languages), § 3]; Goldin and Kanellakis keep tuples in canonical form, where projection is restriction [[33](references.md#goldin_1996_constraint.query.algebras), § 3.3]. The equality elimination substitutes for the attribute where a conjunct equates it to a term, and otherwise drops its disequalities, which an infinite domain can always meet. The two cases follow those in the proof of Lemma 4.6 of Kanellakis, Kuper and Revesz: an element equal to another or to a constant, and a fresh one. Kanellakis, Kuper and Revesz organise their elimination by e-configurations [[42](references.md#kanellakis_1995_constraint.query.languages), § 4]. The linear elimination is Fourier–Motzkin elimination [[64](references.md#schrijver_1986_theory.linear.and.integer.programming)]. For monotone two-variable linear constraints, the algebra of Goldin and Kanellakis projects by a variant of it [[33](references.md#goldin_1996_constraint.query.algebras), § 4]. In Rasso, elimination is how $`\pi`$ is computed, not a construct of the language.
 
-Over the integers, order constraints alone cannot state the result of a projection. A Lean example of this project shows it (`ConstraintDB.int_not_closed`).
+Over the integers, order constraints alone cannot state the result of a projection. A Lean example in the ConstraintDB library shows it (`ConstraintDB.int_not_closed`).
 
 <a id="sec-8-3"></a>
 ## 8.3 The dense-order case, compared formally
@@ -50,7 +50,7 @@ An unrestricted relation can be the codomain of a function. The next chapter tak
 <a id="properties"></a>
 ## Properties
 
-The property is proved in Lean, in the module `ConstraintDB.RassoEmbedding` of this project’s ConstraintDB library. The library formalises the generalised relations of dense order, and projection on them by eliminating one variable at a time. A sketch of the proof is in Section [A.5](proofs.md#sec-r2-proofs-cdb).
+The property is proved in Lean, in the module `ConstraintDB.RassoEmbedding` of the ConstraintDB library, which ships with RassoLean. The library formalises the generalised relations of dense order, and projection on them by eliminating one variable at a time. A sketch of the proof is in Section [A.5](proofs.md#sec-r2-proofs-cdb).
 
 <a id="thm-r2-cdb-dense"></a>
 

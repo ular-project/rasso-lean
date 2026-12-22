@@ -13,7 +13,7 @@ The tables are long. A reader who wants one law can search for its operator. A r
 <a id="sec-r2-laws-how-when-both-sides-succeed"></a>
 **When both sides succeed.**
 
-A Rasso operator can refuse its operands, for example $`\cup`$ of two relations with different headings. A law says: when both sides succeed, they give the same result. Where a row has a *definedness* note, it says whether the two sides refuse together, or which can succeed alone, with a named example.
+A Rasso operator can refuse its operands, for example $`\cup`$ of two relations with different headings. A law says: when both sides succeed, they give the same result. Where a row has a *definedness* note, it says whether the two sides refuse together, or which can succeed alone, with a named example. A note *gap* names an example on which one side succeeds and the other refuses.
 
 <a id="sec-r2-laws-how-the-same-result"></a>
 **The same result.**
@@ -56,7 +56,7 @@ Each law has one status.
 
 **No operator.** Rasso does not have the operator.
 
-**Not carried over.** The earlier formulation had the form; Rasso has no counterpart.
+**Not carried over.** The law is about a form that Rasso does not have. The row says why.
 
 The tables write each Lean name without its first part, `Rasso`.
 
@@ -140,7 +140,7 @@ Lean: [`Rasso.FinrelLaws.Examples.union_self_gap`](../Rasso/Laws/FinrelExamples.
 | $`\rho`$ | over $`-`$, over $`\cap`$ | Proved (WF) | `FinrelLaws.rename_diff`, `FinrelLaws.rename_inter` | — |
 | $`\rho`$ | over $`\bowtie`$ | Argued: holds with the renaming split per operand; as written it can refuse on one side | — | gap: `FinrelLaws.Examples.rename_join_gap` |
 | $`\rho`$ | composition | Argued | — | — |
-| $`\gamma`$, extend | (only congruence in the earlier list) | By construction (as congruence) | — | — |
+| $`\gamma`$, extend | no law beyond congruence | By construction (as congruence) | — | — |
 
 <a id="sec-r2-laws-unrestricted"></a>
 ## B.3 Unrestricted relations
@@ -200,7 +200,7 @@ Lean: [`Rasso.UnrelLaws.Examples.congruence_needs_total`](../Rasso/Laws/UnrelExa
 | $`\rho`$ | over $`\cup`$ | Proved (WF, Total) | `UnrelLaws.rename_union` | — |
 | $`\rho`$ | over $`\cap`$, $`-`$; identity | Argued: as over $`\cup`$, through `rename_holds` and `rename_onto` | — | — |
 | $`\rho`$ | over $`\bowtie`$ | Argued, as for finite relations | — | as finite |
-| $`\pi`$ | "not an operation of Unrel" (earlier list) | Proved (the earlier "not an operation" is outdated): $`\pi`$ exists for relations in a recognised class | `FiniteClass.project_ok`, `DenseClass.project_ok`, `EqClass.project_ok`, `LinClass.project_ok`, `project_sound` | — |
+| $`\pi`$ | $`\pi`$ gives a result | Proved: $`\pi`$ gives a result for relations in a recognised class | `FiniteClass.project_ok`, `DenseClass.project_ok`, `EqClass.project_ok`, `LinClass.project_ok`, `project_sound` | — |
 | $`\pi`$ | over $`\cup`$ | Proved (WF, Total), when every operation succeeds | `UnrelLaws.project_union` | Open: which class accepts depends on the term |
 | $`\pi`$ | cascade | Argued from `project_sound` | — | Open, as over $`\cup`$ |
 | finite into unrestricted | `toUnrel` of $`\cup`$ and $`-`$ | Proved (WF, unmixed) | `UnrelLaws.toUnrel_union`, `UnrelLaws.toUnrel_diff` | — |
@@ -218,13 +218,13 @@ These facts are about the order $`\subseteq`$ on one heading, and about the *rel
 | one heading | atoms are one-tuple relations, so the algebra is atomic; atoms finite, coatoms cofinite | Argued | — | — |
 | one heading | the unrestricted relations are more than the finite-or-cofinite ones (x $`{\lt}`$ y over two `int` attributes) | Argued | — | — |
 | one heading | not a complete lattice: there are countably many terms, and an infinite heading has uncountably many sets of tuples, so some unions of atoms are not unrestricted relations | Argued | — | the evens are not a witness in Rasso: $`\omega`$\[x : int\] where x % 2 = 0 is an unrestricted relation |
-| across headings | the relational lattice: r $`\le`$ s $`\Leftrightarrow`$ r $`\bowtie`$ s = r; meet $`\bowtie`$, join inner union $`\pi _{\mathit{H_r\, ∩\, H_s}}`$ r $`\cup`$ $`\pi _{\mathit{H_r\, ∩\, H_s}}`$ s (Spight and Tropashko; Litak, Mikulás and Hidders) | Argued, from $`\bowtie`$ comm, assoc, idem, identity DEE (finite: step 1) | — | inner union is not a Rasso operator; written with $`\pi`$ and $`\cup`$ |
+| across headings | the relational lattice: r $`\le`$ s $`\Leftrightarrow`$ r $`\bowtie`$ s = r; meet $`\bowtie`$, join inner union $`\pi _{\mathit{H_r\, ∩\, H_s}}`$ r $`\cup`$ $`\pi _{\mathit{H_r\, ∩\, H_s}}`$ s (Spight and Tropashko; Litak, Mikulás and Hidders) | Argued, from $`\bowtie`$ comm, assoc, idem, identity DEE (for finite relations, as in the finite-relation table) | — | inner union is not a Rasso operator; written with $`\pi`$ and $`\cup`$ |
 | across headings | $`\top`$ is DEE; $`\bot`$ (the empty relation over all attributes) does not exist, as attribute names are unbounded | Argued | — | — |
 | across headings | the empty relations form an upside-down copy of the headings: $`\emptyset _{\mathit{H}}`$ $`\le`$ $`\emptyset _{\mathit{K}}`$ iff K $`\subseteq`$ H | Argued from `join_empty_left/right` | — | — |
 | across headings | DUM $`{\lt}`$ DEE with nothing between; r $`\le`$ DUM iff r is empty | Argued from `join_dum` | — | — |
 | across headings | each per-heading Boolean algebra is the interval \[$`\emptyset _{\mathit{H}}`$, $`\top _{\mathit{H}}`$\] | Argued | — | — |
 | across headings | finite relations are closed under $`\bowtie`$ and inner union | Argued ($`\pi`$, $`\cup`$ total on finite relations, up to refusals) | — | — |
-| across headings | unrestricted relations: closed under $`\bowtie`$; inner union only where $`\pi`$ accepts the class | Argued | — | the earlier "meet-semilattice only" changes: Rasso’s $`\pi`$ succeeds on recognised classes |
+| across headings | unrestricted relations: closed under $`\bowtie`$; inner union only where $`\pi`$ accepts the class | Argued | — | Rasso’s $`\pi`$ succeeds on recognised classes, so inner union exists there |
 
 <a id="sec-r2-laws-sol"></a>
 ## B.4 Solution sets
@@ -260,10 +260,9 @@ Lean: [`Rasso.SolLaws.Examples.select_comm_gap`](../Rasso/Laws/SolExamples.lean#
 | $`\sigma`$ | written `and [c, d]` is `andThen` of the two tests | Proved (`List.allM` stops at the first false) | `SolLaws.cond_and_two`, `SolLaws.solTest_and`, `SolLaws.msolTest_and` | — |
 | $`\sigma`$ | decreasing; adds no repeats | Proved | `SolLaws.select_sublist`, `SolLaws.select_nodup` | — |
 | $`\sigma`$ | identity (always true), zero (always false) | Proved | `SolLaws.select_true`, `SolLaws.select_false` | — |
-| $`\sigma`$ | DEE test is identity, DUM test is zero (earlier list) | Not carried over: a written condition must give one value | — | refused: `SolLaws.Examples.nullary_tests_refused` |
-| $`\sigma`$ | restrictions as DEE/DUM (earlier list, `Restr`) | Not carried over: Rasso has no `Restr`; a condition is a Rasso form | — | — |
+| $`\sigma`$ | DEE test is identity, DUM test is zero | Not carried over: a written condition must give one value | — | refused: `SolLaws.Examples.nullary_tests_refused` |
 | $`\sigma`$ | sees only which candidates there are, not their order | Proved | `sigmaSol_order`, `sigmaMsol_order` | — |
-| $`\sigma`$ | $`\sigma`$ is $`\cap`$ with a restriction (earlier list) | Restated without $`\cap`$: $`\sigma`$ adds its test to the set meaning | `sigmaSol_meaning`, `sigmaMsol_meaning` | — |
+| $`\sigma`$ | $`\sigma`$ is $`\cap`$ with a restriction | Restated without $`\cap`$: $`\sigma`$ adds its test to the set meaning | `sigmaSol_meaning`, `sigmaMsol_meaning` | — |
 
 <a id="sec-B-4-2"></a>
 ### B.4.2 Selections on written forms
@@ -284,8 +283,8 @@ Lean: [`Rasso.SolLaws.sigmaSol_keeps`](../Rasso/Laws/Sol.lean#L185-L192), [`Rass
 | $`\sigma _{\mathrm{msol}}`$ | commutative, as written forms | Proved | `SolLaws.sigmaMsol_comm` | as for $`\sigma`$ on lists |
 | $`\sigma _{\mathrm{msol}}`$ | idempotent, as written forms | Proved: if $`\sigma _{\mathrm{msol}}`$ succeeds, so does $`\sigma _{\mathrm{msol}}`$ $`\sigma _{\mathrm{msol}}`$, with the same result | `SolLaws.sigmaMsol_idem` | the converse is immediate, as on lists |
 | $`\sigma _{\mathrm{msol}}`$ | cascade into `and [c, d]`, as written forms | Proved | `SolLaws.sigmaMsol_cascade` | refused together |
-| $`\sigma _{\mathrm{msol}}`$ | $`\sigma`$ is a conjunct: a database is kept iff it is in the operand and passes (earlier list) | Proved | `sigmaMsol_meaning`, `mem_filterM` | — |
-| $`\omega _{\mathrm{msol}}`$ | with a condition = $`\sigma _{\mathrm{msol}}`$ of $`\omega _{\mathrm{msol}}`$ without one, as written forms (earlier list "$`\sigma`$ on $`\omega`$") | Proved | `SolLaws.omegaMsol_some` | refused together |
+| $`\sigma _{\mathrm{msol}}`$ | $`\sigma`$ is a conjunct: a database is kept iff it is in the operand and passes | Proved | `sigmaMsol_meaning`, `mem_filterM` | — |
+| $`\omega _{\mathrm{msol}}`$ | with a condition = $`\sigma _{\mathrm{msol}}`$ of $`\omega _{\mathrm{msol}}`$ without one, as written forms | Proved | `SolLaws.omegaMsol_some` | refused together |
 
 <a id="sec-B-4-3"></a>
 ### B.4.3 The exponent laws
@@ -317,7 +316,7 @@ Lean: [`Rasso.SolLaws.Examples.sum_needs_disjoint`](../Rasso/Laws/SolExamples.le
 | $`\omega _{\mathrm{sol}}`$ | product law (X $`\times`$ Y)^A $`\cong`$ X^A $`\times`$ Y^A, as a count | Proved, given X $`\times`$ Y has \|X\|$`\cdot`$\|Y\| tuples (a hypothesis) | `SolLaws.length_omegaSolCandidates_product` | type level: `FunctionSpace.prodIso` |
 | $`\omega _{\mathrm{sol}}`$ | product law as $`\omega`$\[A, X\] $`\bowtie _{\mathrm{sol}}`$ $`\omega`$\[A, Y\] = $`\omega`$\[A, X $`\times`$ Y\] (same data) | Checked (36 members each, same members) | `SolJoinLaws.Examples.join_same_data_product` | — |
 | $`\omega _{\mathrm{sol}}`$ | X^A $`\bowtie _{\mathrm{sol}}`$ Y^B = X^A $`\times`$ Y^B (disjoint data) | Fails: the left side is (X $`\times`$ Y)^(A $`\times`$ B), 256 members, not 4 $`\cdot`$ 4 | `SolJoinLaws.Examples.join_not_product` | $`\times _{\mathrm{sol}}`$ is refused: No operator for the right side |
-| $`\omega _{\mathrm{sol}}`$ | X^A $`\bowtie _{\mathrm{sol}}`$ Y^B = (X $`\bowtie`$ Y)^(A $`\bowtie`$ B) with shared data attributes (earlier list: Fails, 0 members, not 4) | Refused in Rasso on the earlier list’s data: the shared values do not all match, so the joined data does not hold each side’s data whole | `SolJoinLaws.Examples.join_shared_data_refused` | refused, not a wrong result |
+| $`\omega _{\mathrm{sol}}`$ | X^A $`\bowtie _{\mathrm{sol}}`$ Y^B = (X $`\bowtie`$ Y)^(A $`\bowtie`$ B) with shared data attributes | Refused when the shared values do not all match: the joined data does not hold each side’s data whole | `SolJoinLaws.Examples.join_shared_data_refused` | refused, not a wrong result |
 | $`\omega _{\mathrm{sol}}`$ | currying (X^B)^A $`\cong`$ X^(A $`\times`$ B), as a count | Proved, given A $`\times`$ B has \|A\|$`\cdot`$\|B\| tuples | `SolLaws.length_omegaSolCandidates_curry` | — |
 | $`\omega _{\mathrm{sol}}`$ | currying as solution sets | Not carried over: not expressible ($`\omega _{\mathrm{sol}}`$’s decision is a relation) | — | `SolLaws.Examples.curry_not_expressible` |
 | $`\omega _{\mathrm{sol}}`$ | relative top: every candidate of U is in $`\omega`$\[Data\_U, Decision\_U\] | Proved for $`\omega _{\mathrm{sol}}`$ and $`\sigma _{\mathrm{sol}}`$ (`SolMeaning`) | `eval_omegaSol_meaning`, `eval_sigmaSol_meaning` | complement needs $`-_{\mathrm{sol}}`$: not defined |
@@ -380,14 +379,14 @@ Lean: [`Rasso.SolLaws.Examples.enum_prefix_example`](../Rasso/Laws/SolExamples.l
 | $`\mathcal{E}`$ (all) | $`\mathcal{E}_{\mathit{0}}`$ is empty, when defined | Proved | `SolLaws.sortTake_zero` | `SolLaws.Examples.enum_zero` |
 | forget $`\circ`$ $`\mathcal{E}`$ | decreasing, for every k | Proved | `SolLaws.forget_enum_sub` | can be refused by a key |
 | forget $`\circ`$ $`\mathcal{E}`$ | identity on bodies when k $`\ge`$ size | Proved | `SolLaws.forget_enum_all` | can be refused by a key |
-| lift | of a finite relation is `toUnrel`; of a sequence it is lift $`\circ`$ forget | Definition (`Expr.eval`) | — | step 2’s `toUnrel` rows apply |
+| lift | of a finite relation is `toUnrel`; of a sequence it is lift $`\circ`$ forget | Definition (`Expr.eval`) | — | the `toUnrel` rows of the unrestricted-relation table apply |
 | flatten | no rank: \[\] gives no tuples; one relation gives its tuples; more refuses; with a rank: the candidates’ union, ranked | Proved | `eval_flatten_none`, `eval_flatten_some` | refuses a rank attribute the heading has |
 | flatten\_msol | as flatten, per member | Proved | `eval_flattenMsol` | refuses a rank attribute a member already has, as flatten does: `SolLaws.Examples.flatten_rank_clash` |
 
 <a id="sec-r2-laws-soljoin"></a>
 ## B.7 The join and renaming of solution sets
 
-Each candidate of $`U \bowtie _\mathrm{sol}V`$ is a function on $`J = \mathit{Data}_U \bowtie \mathit{Data}_V`$ whose slices along the data attributes that the other side adds are candidates of that side (David’s decision, 2026-11-13: the meaning the Latin square needs). $`\rho _\mathrm{sol}`$ renames the data, the heading and every candidate. The laws of $`\rho _\mathrm{sol}`$, the shape of $`\bowtie _\mathrm{sol}`$, its refusals and its membership theorem are theorems. Its algebraic laws (commutativity, associativity, idempotence, the unit) are checked on programs: the Latin square ladder, powers, and the unit.
+Each candidate of $`U \bowtie _\mathrm{sol}V`$ is a function on $`J = \mathit{Data}_U \bowtie \mathit{Data}_V`$ whose slices along the data attributes that the other side adds are candidates of that side. This is the meaning that the Latin square needs: the rows of a square are Latin vectors, but not all the same one (Chapter [9](sol.md)). $`\rho _\mathrm{sol}`$ renames the data, the heading and every candidate. The laws of $`\rho _\mathrm{sol}`$, the shape of $`\bowtie _\mathrm{sol}`$, its refusals and its membership theorem are theorems. Its algebraic laws (commutativity, associativity, idempotence, the unit) are checked on example programs: Latin squares and Latin cubes, powers of one solution set, and the unit.
 
 <a id="proposition-B-14"></a>
 
@@ -411,9 +410,9 @@ Lean: [`Rasso.SolJoinLaws.Examples.rename_rename`](../Rasso/Laws/SolJoinExamples
 | $`\rho _{\mathrm{sol}}`$ | the members of $`\rho`$(U) are U’s members renamed, one for one, in order; the data is $`\rho`$ of U’s data; the heading is renamed | Proved | `SolJoinLaws.rename_eq`, `SolJoinLaws.renameMember`, `SolJoinLaws.mem_renameMember`, `SolJoinLaws.rename_length` | — |
 | $`\rho _{\mathrm{sol}}`$ | the empty renaming keeps every member’s body | Proved, for members well formed over the heading | `SolJoinLaws.rename_nil_members` | — |
 | $`\rho _{\mathrm{sol}}`$ | $`\rho`$$`\circ`$$`\rho`$ is $`\rho`$ of the composed renaming | Checked | `SolJoinLaws.Examples.rename_rename` | — |
-| $`\rho _{\mathrm{sol}}`$ | $`\rho`$ with the inverse renaming gives U back (earlier list "Renaming") | Checked | `SolJoinLaws.Examples.rename_inverse` | — |
+| $`\rho _{\mathrm{sol}}`$ | $`\rho`$ with the inverse renaming gives U back | Checked | `SolJoinLaws.Examples.rename_inverse` | — |
 | $`\rho _{\mathrm{sol}}`$ | $`\rho`$ distributes over $`\bowtie _{\mathrm{sol}}`$, for a renaming injective on both headings | Checked, on member sets | `SolJoinLaws.Examples.rename_join` | renaming can change the order of J’s tuples, so of the members |
-| $`\rho _{\mathrm{sol}}`$ | commutes with $`\sigma _{\mathrm{sol}}`$ (earlier list "Renaming") | Checked on a program; Argued in general | `SolJoinLaws.Examples.rename_select` | the condition names its operand’s form, so the two programs write different conditions |
+| $`\rho _{\mathrm{sol}}`$ | commutes with $`\sigma _{\mathrm{sol}}`$ | Checked on a program; Argued in general | `SolJoinLaws.Examples.rename_select` | the condition names its operand’s form, so the two programs write different conditions |
 | $`\bowtie _{\mathrm{sol}}`$ | data is Data\_U $`\bowtie`$ Data\_V; heading is that data’s heading followed by the join of the decision headings | Proved | `SolJoinLaws.join_shape` | — |
 | $`\bowtie _{\mathrm{sol}}`$ | refused when an attribute is data on one side and decided on the other | Proved | `SolJoinLaws.join_refuses_data_decision`, `SolJoinLaws.forIn_steps_ok` | also refused when the joined data does not hold a side’s data whole in every group: `SolJoinLaws.Examples.join_shared_data_refused`, `SolJoinLaws.Examples.join_unit_empty_data_refused` |
 | members | `Sol.MembersOk`: each member is the graph of a function on the data whose values have exactly the decision’s attributes | Definition | `Sol.MembersOk`, `Tuple.Exactly` | a hypothesis of membership: without it a member is not kept whole (`SolJoinLaws.Examples.join_needs_members_ok`) |
@@ -422,18 +421,18 @@ Lean: [`Rasso.SolJoinLaws.Examples.rename_rename`](../Rasso/Laws/SolJoinExamples
 | members | $`\rho _{\mathrm{sol}}`$ keeps `MembersOk` | Proved | `SolJoinLaws.rename_membersOk`, `renameTuple_merge`, `renameTuple_inj` | $`\rho _{\mathrm{sol}}`$ refuses a renaming that is not one-to-one on the heading, so renaming is one-to-one on every tuple over it |
 | $`\bowtie _{\mathrm{sol}}`$ | its conditions read back: when $`\bowtie _{\mathrm{sol}}`$ succeeds, each group of J holds each side’s data whole (J empty only with both data empty), and no attribute is data on one side and decided on the other | Proved | `SolJoinLaws.join_w3`, `SolJoinLaws.join_whole`, `SolJoinLaws.checkWhole_ok`, `SolJoinLaws.join_q2` | — |
 | $`\bowtie _{\mathrm{sol}}`$ | members as a list: for each U-pick (a member of U per U-group) and each choice of V members (one per V-group) agreeing with it at every tuple of their group, the glued member, in that order | Proved, whenever $`\bowtie _{\mathrm{sol}}`$ succeeds (no hypothesis on the members) | `SolJoinLaws.join_candidates_picks`, `SolJoinLaws.joinLoop_picks`, `SolJoinLaws.allM_ok_all`, `SolJoinLaws.mapM_ok_map` | checked on the 3 $`\times`$ 3 Latin square: `SolJoinLaws.Examples.join_picks_latin` |
-| $`\bowtie _{\mathrm{sol}}`$ | membership as picks: a member is a U-pick and an agreeing V-pick, glued | Proved | `SolJoinLaws.mem_join_picks`, `SolJoinLaws.picks_map_iff`, `SolJoinLaws.choices_tag` | the picks are the code’s own; the slice form below reads them off a member |
+| $`\bowtie _{\mathrm{sol}}`$ | membership as picks: a member is a U-pick and an agreeing V-pick, glued | Proved | `SolJoinLaws.mem_join_picks`, `SolJoinLaws.picks_map_iff`, `SolJoinLaws.choices_tag` | the picks are how the evaluator builds the members; the slice form below reads them off a member |
 | $`\bowtie _{\mathrm{sol}}`$ | a glued member’s U-slices are its U-picks and its V-slices its V-picks (by body) | Proved, for operands with `MembersOk` | `SolJoinLaws.slice_glue_U`, `SolJoinLaws.slice_glue_V`, `SolJoinLaws.sliceU`, `SolJoinLaws.sliceV` | the core of membership and of no member twice |
 | $`\bowtie _{\mathrm{sol}}`$ | membership (`mem_join`), "$`\to`$": every member’s U-slices are members of U and its V-slices members of V | Proved, for operands with `MembersOk` | `SolJoinLaws.mem_join_sound` | — |
 | $`\bowtie _{\mathrm{sol}}`$ | membership (`mem_join`), "←": a function on J, with values exactly over the decision, whose slices are members of their sides is a member | Proved, for operands with `MembersOk` | `SolJoinLaws.mem_join_complete`, `SolJoinLaws.decisionAt_of_sliceU`, `SolJoinLaws.decisionAt_of_sliceV`, `SolJoinLaws.lookup_zip_map` | the picks are read off the slices |
-| $`\bowtie _{\mathrm{sol}}`$ | membership (`mem_join`), both ways: a function on J is a member exactly when each slice is a member of its side | Proved, for operands with `MembersOk` | `SolJoinLaws.mem_join` | checked too on the Latin square ladder: 2, 12 squares; 2 cubes |
+| $`\bowtie _{\mathrm{sol}}`$ | membership (`mem_join`), both ways: a function on J is a member exactly when each slice is a member of its side | Proved, for operands with `MembersOk` | `SolJoinLaws.mem_join` | checked too on Latin squares of order 2 and 3 (2 and 12 squares) and Latin cubes of order 2 (2 cubes) |
 | $`\bowtie _{\mathrm{sol}}`$ | gives no member twice (by body), when neither operand does | Proved, for operands with `MembersOk` | `SolJoinLaws.nodup_join`, `SolJoinLaws.join_candidates_pairs`, `SolJoinLaws.nodup_flatMap_tag` | checked too: `SolJoinLaws.Examples.join_nodup` |
 | members | $`\bowtie _{\mathrm{sol}}`$ keeps `MembersOk`, so the theorems reach n-ary joins | Proved, also for the left fold of an n-ary $`\bowtie _{\mathrm{sol}}`$ | `SolJoinLaws.join_membersOk`, `SolJoinLaws.foldlM_join_membersOk`, `SolJoinLaws.join_data_tuple`, `SolJoinLaws.joinHeading_attrs` | with $`\rho _{\mathrm{sol}}`$, $`\sigma _{\mathrm{sol}}`$ and $`\omega _{\mathrm{sol}}`$, the theorems reach the Latin square and cube, given $`\omega _{\mathrm{sol}}`$’s premises (well-formed data, no decision attribute twice), which are not proved for every program; $`\rho _{\mathrm{sol}}`$ and n-ary $`\bowtie _{\mathrm{sol}}`$ are stated on solution sets, not on the evaluator |
 | $`\bowtie _{\mathrm{sol}}`$ | $`\omega`$\[A, X\] $`\bowtie _{\mathrm{sol}}`$ $`\omega`$\[B, Y\] = $`\omega`$\[A $`\bowtie`$ B, X $`\bowtie`$ Y\] (disjoint data and decisions) | Checked (256 members, the same members) | `SolJoinLaws.Examples.join_omega_omega` | — |
 | $`\bowtie _{\mathrm{sol}}`$ | commutative, up to heading order | Checked | `SolJoinLaws.Examples.join_comm_powers`, `SolJoinLaws.Examples.join_comm_latin` | the left operand’s attributes come first in the heading |
 | $`\bowtie _{\mathrm{sol}}`$ | associative, up to heading order | Checked | `SolJoinLaws.Examples.join_assoc_latin` | whether the whole-data condition in one bracketing gives it in the other is Open; the headings also need `Domain.inter` associative |
 | $`\bowtie _{\mathrm{sol}}`$ | idempotent: U $`\bowtie _{\mathrm{sol}}`$ U = U | Checked | `SolJoinLaws.Examples.join_idem` | — |
-| $`\bowtie _{\mathrm{sol}}`$ | idempotent with empty data (earlier list: Fails) | Checked: holds in Rasso (one member, or none) | `SolJoinLaws.Examples.join_idem_empty_data` | with no data the only function is the empty one, and a $`\sigma _{\mathrm{sol}}`$ that keeps none gives none |
+| $`\bowtie _{\mathrm{sol}}`$ | idempotent with empty data | Checked: holds (one member, or none) | `SolJoinLaws.Examples.join_idem_empty_data` | with no data the only function is the empty one, and a $`\sigma _{\mathrm{sol}}`$ that keeps none gives none |
 | $`\bowtie _{\mathrm{sol}}`$ | unit $`\omega`$\[DEE, DEE\], on either side, when U’s data has a tuple | Checked | `SolJoinLaws.Examples.join_unit` | refused when U’s data is empty: `SolJoinLaws.Examples.join_unit_empty_data_refused` |
 | $`\bowtie _{\mathrm{sol}}`$ | count \|U\|^g\_U $`\cdot`$ \|V\|^g\_V for disjoint decisions, g = the number of groups `joinGroups` gives | Proved, whenever $`\bowtie _{\mathrm{sol}}`$ succeeds (no hypothesis on the members) | `SolJoinLaws.length_join`, `SolJoinLaws.length_joinLoop`, `SolJoinLaws.join_candidates_eq`, `SolJoinLaws.forIn_append_ok` | checked too: 256, 144, 27 (`Rasso/Examples/SolJoin.lean`) |
 | $`\bowtie _{\mathrm{sol}}`$ | slicing is currying: the members of $`\omega _{\mathrm{sol}}`$(A $`\bowtie`$ B, X), for A and B with no attribute in common, are one for one the choices of a member of $`\omega _{\mathrm{sol}}`$(A, X) for each tuple of B, as X^(A$`\times`$B) $`\cong`$ (X^A)^B; so a slice is the curried function’s value at a tuple of B | Open | — (for functions: `FunctionSpace.curryIso`) | the slice condition of $`\bowtie _{\mathrm{sol}}`$ rests on it; not yet stated on solution sets |
@@ -448,7 +447,6 @@ Lean: [`Rasso.SolJoinLaws.Examples.rename_rename`](../Rasso/Laws/SolJoinExamples
 | a name | Definition: it evaluates to its binding |
 | $`\omega`$, $`\omega`$ with rows, $`\omega`$ with a condition | Definition: the constructors of relations; their laws are the rows on $`\top`$, DEE, DUM and $`\sigma`$ |
 | $`\gamma`$, `extend` | Open: no law is stated beyond congruence (By construction, in the table of finite relations) |
-| `lateral` | Open: the evaluator refuses it (not evaluated yet), so no law is stated |
 | $`\times`$ on unrestricted relations | Open: no law is stated; on finite relations $`\times`$ is $`\bowtie`$ with disjoint headings |
 | the reference to a member of a database | Definition: it gives the member’s relation |
 | $`\cup _\mathrm{sol}`$, $`-_\mathrm{sol}`$, $`\cap _\mathrm{sol}`$; $`\cup`$, $`-`$, $`\cap`$, $`\bowtie`$ on multi-solution sets | No operator |

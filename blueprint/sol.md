@@ -58,7 +58,7 @@ Conditions combine with `∧`, `∨` and `¬`. Three forms are common:
 - $`\gamma [][\mathtt{bool\_or}(b) \to \mathit{ret}](E)`$: some tuple of $`E`$ has $`b`$ true.
 - $`\mathtt{has\_subset}(R)`$: the candidate contains every tuple of $`R`$.
 
-A test that a relational expression is not empty, as `EXISTS` is in SQL, is also a function from a relation to the Booleans, and it is being added to Rasso.
+A test that a relational expression is not empty, as `EXISTS` is in SQL, is also a function from a relation to the Booleans. Rasso does not yet have it.
 
 <a id="sec-9-4"></a>
 ## 9.4 The algebra on solution sets
