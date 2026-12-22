@@ -108,9 +108,9 @@ Each word has one meaning in this technical report. Where a word names a concept
 
 A name has one root in every layer, written in that layer’s case style: the surface (`.rasso` and rassoAST) in `snake_case`, Racket in `kebab-case`, Lean in `UpperCamel` for types and `lowerCamel` for the rest. So `omega_sol`, `omega-sol` and `omegaSol` are one name. Where a name is a Lean keyword, Lean adds an underscore (`where_`, `renaming_`).
 
-Every other difference is a register split, and there are four kinds.
+Every other difference is one of four kinds.
 
-- The surface names an operator by its symbol’s word, the meta-language by what it does: `sigma`, `pi`, `rho`, `cross` are `select`, `project`, `rename`, `product`. rassoAST’s `"type"` is the kind.
+- The surface names an operator by its symbol’s word, the implementations by what it does: `sigma`, `pi`, `rho`, `cross` are `select`, `project`, `rename`, `product`. rassoAST’s `"type"` is the kind.
 - Lean abbreviates in the style of its `Finset`: `Finrel`, `Unrel`, `Sol`, `Msol`, `Db`, `Agg`, `Cond`, `inter`, `diff`.
 - Racket prefixes an operation with its type: `fr-` on a finite relation, `ur-` on an unrestricted relation, `t-` on a sequence of tuples. Lean puts it in the type’s namespace.
 - Lean splits or joins some shapes: `omega`, `omegaWhere`, `omegaRows` for Racket’s one `omega`; `nary` for Racket’s forms with two or more operands.

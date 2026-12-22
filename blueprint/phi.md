@@ -206,7 +206,7 @@ As RassoLean terms:
 <a id="sec-r2-phi-racket"></a>
 ## 13.7 Checked against Racket
 
-Lean’s $`\Phi`$ and Racket’s `phi` are compared on a fixed set of 500 random programs, with the cells compared up to a renaming (a bijection between the two implementations’ names). Wherever both give a flat relation, the two agree. Racket’s `phi-msol` was not compared: the differential harness observed solution sets only.
+Lean’s $`\Phi`$ and Racket’s `phi` are compared on a fixed set of 500 random programs, with the cells compared up to a renaming (a bijection between the two implementations’ names). Wherever both give a flat relation, the two agree. Racket’s `phi-msol` was not compared: the comparison covered solution sets only.
 
 <a id="sec-13-8"></a>
 ## 13.8 Not covered
